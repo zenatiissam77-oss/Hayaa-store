@@ -34,7 +34,6 @@
   </style>
 </head>
 <body class="antialiased">
-  <!-- شريط علوي -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-theme">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#" class="flex items-center gap-3">
@@ -56,7 +55,6 @@
     </div>
   </header>
 
-  <!-- واجهة البداية -->
   <section id="hero-section" class="relative py-14 sm:py-20 px-4 overflow-hidden bg-soft">
     <img id="hero-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" />
     <div class="relative max-w-4xl mx-auto text-center">
@@ -78,7 +76,6 @@
     </div>
   </section>
 
-  <!-- المنتجات -->
   <section id="products" class="py-14 px-4 sm:px-6 max-w-7xl mx-auto">
     <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
       <div>
@@ -90,13 +87,11 @@
     <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
   </section>
 
-  <!-- تذييل -->
   <footer class="bg-white border-t border-theme py-10 px-4 text-center">
     <p id="footer-brand" class="font-display text-2xl font-bold text-primary">حياء</p>
     <p id="footer-note" class="text-sm text-muted mt-2">توصيل متاح حسب الاتفاق • الدفع عند الاستلام</p>
   </footer>
 
-  <!-- درج السلة -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/40 justify-end">
     <div class="w-full max-w-md bg-white h-full flex flex-col p-5">
       <div class="flex items-center justify-between border-b border-theme pb-3">
@@ -116,7 +111,6 @@
     </div>
   </div>
 
-  <!-- نافذة الإدارة الشاملة -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/50 items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="w-full max-w-3xl bg-white rounded-3xl border border-theme p-5 sm:p-6 my-auto max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-theme pb-3 mb-4">
@@ -124,7 +118,6 @@
         <button onclick="closeAdminModal()" class="text-sm text-muted">إغلاق ✕</button>
       </div>
 
-      <!-- قفل PIN -->
       <div id="admin-lock" class="space-y-4 py-4">
         <p class="text-sm text-muted">أدخل رمز PIN للدخول إلى لوحة الإدارة (الافتراضي: <span class="font-bold">1234</span>).</p>
         <div class="flex gap-2">
@@ -133,13 +126,11 @@
         </div>
       </div>
 
-      <!-- لوحة الإدارة -->
       <div id="admin-panel" class="hidden space-y-6">
         <div class="p-3.5 rounded-2xl bg-soft text-xs text-primary leading-relaxed">
-          التعديلات تُحفظ في متصفحك فوراً. يمكنك رفع صور من هاتفك للمعاينة، أو كتابة اسم ملف مرفوع في GitHub (مثل <strong>IMG_3202.jpeg</strong>)، ثم استخدام <strong>تصدير JSON</strong> لحفظ نسخة احتياطية.
+          عند الضغط على <strong>اختيار من المعرض</strong> سيفتح متصفح هاتفك الصور مباشرة ويضغطها تلقائياً لتظهر فوراً. (ملاحظة: الحفظ هنا محلي في متصفحك ما لم تصدّر JSON أو ترفع الملفات إلى GitHub).
         </div>
 
-        <!-- الألوان والواجهة -->
         <div class="space-y-3">
           <h4 class="font-bold text-sm text-primary">الواجهة والألوان</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -167,9 +158,11 @@
               <label class="text-xs font-bold text-muted block mb-1">صورة أو اسم ملف للواجهة (اختياري)</label>
               <input id="cfg-hero-img" type="text" placeholder="مثال: IMG_3202.jpeg" class="w-full px-3 py-2 rounded-xl border border-theme text-sm" />
             </div>
-            <div>
-              <label class="text-xs font-bold text-muted block mb-1">رفع صورة واجهة من الجهاز</label>
-              <input type="file" accept="image/*" onchange="uploadImageToInput(event, 'cfg-hero-img')" class="w-full text-xs" />
+            <div class="flex items-end">
+              <label class="w-full text-center px-3 py-2.5 rounded-xl bg-soft text-primary text-xs font-bold cursor-pointer border border-theme">
+                اختيار صورة الواجهة من المعرض
+                <input type="file" accept="image/jpeg,image/png,image/webp,image/*" onchange="uploadImageToInput(event, 'cfg-hero-img')" class="hidden" />
+              </label>
             </div>
           </div>
 
@@ -194,7 +187,6 @@
           <button onclick="saveSettings()" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold">حفظ الواجهة والألوان</button>
         </div>
 
-        <!-- إضافة منتج -->
         <div class="border-t border-theme pt-4 space-y-3">
           <h4 class="font-bold text-sm text-primary">إضافة منتج جديد</h4>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -204,340 +196,4 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
             <input id="prod-img" type="text" placeholder="اسم أو رابط الصورة" class="sm:col-span-2 px-3 py-2 rounded-xl border border-theme text-sm" />
-            <input type="file" accept="image/*" onchange="uploadImageToInput(event, 'prod-img')" class="text-xs" />
-          </div>
-          <button onclick="addProduct()" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold">إضافة المنتج</button>
-        </div>
-
-        <!-- تعديل المنتجات الحالية -->
-        <div class="border-t border-theme pt-4 space-y-2">
-          <h4 class="font-bold text-sm text-primary">تعديل المنتجات والأسعار والصور</h4>
-          <div id="admin-products-list" class="space-y-3"></div>
-        </div>
-
-        <!-- أدوات JSON والضبط -->
-        <div class="border-t border-theme pt-4 flex flex-wrap gap-2">
-          <button onclick="exportJSON()" class="px-3.5 py-2 rounded-xl border border-theme text-xs font-bold text-primary">تصدير JSON</button>
-          <label class="px-3.5 py-2 rounded-xl border border-theme text-xs font-bold text-primary cursor-pointer">
-            استيراد JSON
-            <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
-          </label>
-          <button onclick="resetStore()" class="px-3.5 py-2 rounded-xl border border-red-200 text-xs font-bold text-red-700">إعادة ضبط الافتراضي</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = 'hayaa_store_v2';
-    const DEFAULT_STATE = {
-      pin: '1234',
-      brandName: 'حياء',
-      whatsapp: '213550000000',
-      currency: 'د.ج',
-      heroTitle: 'حجابات وأطقم صلاة تليق بحضورك',
-      heroImage: '',
-      colors: {
-        primary: '#4E223D',
-        soft: '#F7EBF0',
-        bg: '#FDFBFC',
-        text: '#2D1F27'
-      },
-      products: [
-        { id: 1, name: 'السواعد', price: 1200, category: 'إكسسوارات', image: 'IMG_3214.jpeg' },
-        { id: 2, name: 'الحقيبة', price: 1600, category: 'حقائب', image: 'IMG_3216.jpeg' },
-        { id: 3, name: 'الطقم', price: 3500, category: 'أطقم', image: 'IMG_3215.jpeg' },
-        { id: 4, name: 'الحجاب', price: 5400, category: 'حجابات', image: 'IMG_3202.jpeg' }
-      ]
-    };
-
-    let state = loadState();
-    let activeCategory = 'الكل';
-    let cart = [];
-
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return saved ? { ...DEFAULT_STATE, ...saved, colors: { ...DEFAULT_STATE.colors, ...(saved.colors || {}) } } : structuredClone(DEFAULT_STATE);
-      } catch {
-        return structuredClone(DEFAULT_STATE);
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
-    }
-
-    function applyTheme() {
-      const root = document.documentElement;
-      root.style.setProperty('--hayaa-primary', state.colors.primary);
-      root.style.setProperty('--hayaa-soft', state.colors.soft);
-      root.style.setProperty('--hayaa-bg', state.colors.bg);
-      root.style.setProperty('--hayaa-text', state.colors.text);
-
-      document.getElementById('brand-name').textContent = state.brandName;
-      document.getElementById('footer-brand').textContent = state.brandName;
-      document.getElementById('hero-title').textContent = state.heroTitle;
-      document.querySelectorAll('.currency-label').forEach(el => el.textContent = state.currency);
-
-      const heroBg = document.getElementById('hero-bg-img');
-      if (state.heroImage) {
-        heroBg.src = state.heroImage;
-        heroBg.classList.remove('hidden');
-      } else {
-        heroBg.classList.add('hidden');
-      }
-    }
-
-    function renderAll() {
-      applyTheme();
-
-      const cats = ['الكل', ...new Set(state.products.map(p => p.category).filter(Boolean))];
-      document.getElementById('category-filters').innerHTML = cats.map(cat => `
-        <button onclick="filterProducts('${escapeAttr(cat)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-theme ${activeCategory === cat ? 'bg-primary text-white' : 'bg-white text-primary'}">
-          ${escapeHtml(cat)}
-        </button>
-      `).join('');
-
-      const filtered = activeCategory === 'الكل'
-        ? state.products
-        : state.products.filter(p => p.category === activeCategory);
-
-      document.getElementById('active-filter-label').textContent =
-        activeCategory === 'الكل' ? 'عرض جميع المنتجات' : `التصنيف: ${activeCategory}`;
-
-      document.getElementById('products-grid').innerHTML = filtered.map(p => `
-        <div class="rounded-3xl bg-white border border-theme overflow-hidden flex flex-col">
-          <div class="aspect-[4/5] bg-soft overflow-hidden">
-            <img src="${escapeAttr(p.image || 'IMG_3202.jpeg')}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover" />
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-            <div>
-              <span class="text-[11px] text-muted">${escapeHtml(p.category || '')}</span>
-              <h3 class="font-bold text-primary text-lg">${escapeHtml(p.name)}</h3>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-primary">${Number(p.price).toLocaleString()} ${escapeHtml(state.currency)}</span>
-              <button onclick="addToCart(${p.id})" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold">
-                أضف للسلة
-              </button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-
-      renderCart();
-      renderAdminProducts();
-    }
-
-    function filterProducts(cat) {
-      activeCategory = cat;
-      renderAll();
-    }
-
-    function addToCart(id) {
-      const prod = state.products.find(p => p.id === id);
-      if (!prod) return;
-      const existing = cart.find(i => i.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...prod, qty: 1 });
-      renderCart();
-      toggleCart(true);
-    }
-
-    function renderCart() {
-      document.getElementById('cart-count').textContent = cart.reduce((s, i) => s + i.qty, 0);
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById('cart-total').textContent = total.toLocaleString();
-      const box = document.getElementById('cart-items');
-      box.innerHTML = cart.length ? cart.map(i => `
-        <div class="flex items-center justify-between p-3 rounded-2xl border border-theme text-sm">
-          <div>
-            <p class="font-bold text-primary">${escapeHtml(i.name)}</p>
-            <p class="text-xs text-muted">${i.qty} × ${Number(i.price).toLocaleString()} ${escapeHtml(state.currency)}</p>
-          </div>
-          <button onclick="removeFromCart(${i.id})" class="text-xs text-red-600">حذف</button>
-        </div>
-      `).join('') : '<p class="text-sm text-muted text-center py-8">السلة فارغة</p>';
-    }
-
-    function removeFromCart(id) {
-      cart = cart.filter(i => i.id !== id);
-      renderCart();
-    }
-
-    function toggleCart(open) {
-      const el = document.getElementById('cart-drawer');
-      el.classList.toggle('hidden', !open);
-      el.classList.toggle('flex', open);
-    }
-
-    function checkoutWhatsApp() {
-      if (!cart.length) return;
-      const lines = cart.map(i => `- ${i.name} (${i.qty}) = ${(i.price * i.qty).toLocaleString()} ${state.currency}`);
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const msg = encodeURIComponent(`مرحباً متجر ${state.brandName}، أود طلب:\n${lines.join('\n')}\nالمجموع: ${total.toLocaleString()} ${state.currency}`);
-      window.open(`https://wa.me/${state.whatsapp}?text=${msg}`, '_blank');
-    }
-
-    function openAdminModal() {
-      const el = document.getElementById('admin-modal');
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-
-    function closeAdminModal() {
-      const el = document.getElementById('admin-modal');
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    function unlockAdmin() {
-      const pin = document.getElementById('pin-input').value.trim();
-      if (pin !== String(state.pin)) {
-        alert('رمز PIN غير صحيح');
-        return;
-      }
-      document.getElementById('admin-lock').classList.add('hidden');
-      document.getElementById('admin-panel').classList.remove('hidden');
-      document.getElementById('cfg-brand').value = state.brandName;
-      document.getElementById('cfg-whatsapp').value = state.whatsapp;
-      document.getElementById('cfg-currency').value = state.currency;
-      document.getElementById('cfg-hero').value = state.heroTitle;
-      document.getElementById('cfg-hero-img').value = state.heroImage;
-      document.getElementById('cfg-pin').value = state.pin;
-      document.getElementById('cfg-color-primary').value = state.colors.primary;
-      document.getElementById('cfg-color-soft').value = state.colors.soft;
-      document.getElementById('cfg-color-bg').value = state.colors.bg;
-      document.getElementById('cfg-color-text').value = state.colors.text;
-    }
-
-    function saveSettings() {
-      state.brandName = document.getElementById('cfg-brand').value.trim() || state.brandName;
-      state.whatsapp = document.getElementById('cfg-whatsapp').value.trim() || state.whatsapp;
-      state.currency = document.getElementById('cfg-currency').value.trim() || state.currency;
-      state.heroTitle = document.getElementById('cfg-hero').value.trim() || state.heroTitle;
-      state.heroImage = document.getElementById('cfg-hero-img').value.trim();
-      const newPin = document.getElementById('cfg-pin').value.trim();
-      if (newPin) state.pin = newPin;
-      state.colors = {
-        primary: document.getElementById('cfg-color-primary').value,
-        soft: document.getElementById('cfg-color-soft').value,
-        bg: document.getElementById('cfg-color-bg').value,
-        text: document.getElementById('cfg-color-text').value
-      };
-      saveState();
-      alert('تم حفظ الواجهة والألوان');
-    }
-
-    function addProduct() {
-      const name = document.getElementById('prod-name').value.trim();
-      const price = Number(document.getElementById('prod-price').value);
-      const category = document.getElementById('prod-cat').value.trim() || 'عام';
-      const image = document.getElementById('prod-img').value.trim() || 'IMG_3202.jpeg';
-      if (!name || !price) {
-        alert('أدخل اسم المنتج والسعر');
-        return;
-      }
-      state.products.push({ id: Date.now(), name, price, category, image });
-      document.getElementById('prod-name').value = '';
-      document.getElementById('prod-price').value = '';
-      document.getElementById('prod-cat').value = '';
-      document.getElementById('prod-img').value = '';
-      saveState();
-    }
-
-    function updateProduct(id, field, value) {
-      const prod = state.products.find(p => p.id === id);
-      if (!prod) return;
-      prod[field] = field === 'price' ? Number(value) || 0 : value;
-      saveState();
-    }
-
-    function deleteProduct(id) {
-      state.products = state.products.filter(p => p.id !== id);
-      saveState();
-    }
-
-    function renderAdminProducts() {
-      const box = document.getElementById('admin-products-list');
-      if (!box) return;
-      box.innerHTML = state.products.map(p => `
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 p-3 rounded-2xl border border-theme text-xs items-center">
-          <input value="${escapeAttr(p.name)}" onchange="updateProduct(${p.id}, 'name', this.value)" class="sm:col-span-3 px-2.5 py-1.5 rounded-lg border border-theme" />
-          <input type="number" value="${p.price}" onchange="updateProduct(${p.id}, 'price', this.value)" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-theme" />
-          <input value="${escapeAttr(p.image)}" onchange="updateProduct(${p.id}, 'image', this.value)" class="sm:col-span-4 px-2.5 py-1.5 rounded-lg border border-theme" />
-          <label class="sm:col-span-2 text-center px-2 py-1.5 rounded-lg bg-soft text-primary font-bold cursor-pointer">
-            صورة
-            <input type="file" accept="image/*" onchange="uploadProductImage(event, ${p.id})" class="hidden" />
-          </label>
-          <button onclick="deleteProduct(${p.id})" class="sm:col-span-1 text-red-600 font-bold">حذف</button>
-        </div>
-      `).join('');
-    }
-
-    function uploadImageToInput(event, inputId) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        document.getElementById(inputId).value = reader.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function uploadProductImage(event, id) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        updateProduct(id, 'image', reader.result);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'hayaa-store-data.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          state = { ...DEFAULT_STATE, ...parsed, colors: { ...DEFAULT_STATE.colors, ...(parsed.colors || {}) } };
-          saveState();
-          alert('تم استيراد البيانات بنجاح');
-        } catch {
-          alert('ملف JSON غير صالح');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function resetStore() {
-      if (!confirm('إعادة ضبط المتجر إلى القيم الافتراضية؟')) return;
-      state = structuredClone(DEFAULT_STATE);
-      saveState();
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-    function escapeAttr(str) {
-      return escapeHtml(str);
-    }
-
-    renderAll();
-  </script>
-</body>
-</html>
+            <label class="text-center px-3 py-2.5 rounded-xl bg-soft
